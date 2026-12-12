@@ -43,6 +43,8 @@ This repository contains the **ChainAware Behavioral Prediction MCP** — an AI-
 | `get_token_audit_result` | Poll/retrieve completed token audit — 8 modules, 0–100 risk score, honeypot analysis | eth, bsc, base, arbitrum, avalanche, optimism, polygon |
 | `agents_trust_score_list` | Paginated list of ERC-8004 registered AI agents with trust scores 0–1000 | — |
 | `agents_trust_score_single` | Deep trust profile for a single ERC-8004 agent by agent_id + chain_id | — |
+| `reputation` | On-chain reputation score reflecting DeFi, lending, staking, and transaction history | ETH, BNB, BASE, POLYGON, TRON |
+| `behavioral_firewall` | Parallel fraud + reputation + credit check returning a single Accept / Investigate / Reject verdict | ETH, BNB, TON, POLYGON, HAQQ, BASE, TRON |
 
 ### Batch Pipeline
 
@@ -207,6 +209,8 @@ behavioral-prediction-mcp/
 - `references/tools-token-rank-single.md` — `token_rank_single` full schema, top holders, global rank
 - `references/tools-token-audit.md` — `run_token_audit` + `get_token_audit_result` — two-step deep audit pipeline, 8 modules, 0–100 risk score
 - `references/tools-agent-trust-score.md` — `agents_trust_score_list` + `agents_trust_score_single` — ERC-8004 agent trust scores 0–1000
+- `references/tools-reputation.md` — `reputation` — on-chain reputation score, tier, DeFi/lending behavioral history
+- `references/tools-behavioral-firewall.md` — `behavioral_firewall` — parallel fraud + reputation + credit; single Accept / Investigate / Reject verdict
 
 ---
 

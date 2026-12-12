@@ -22,9 +22,10 @@ across 8 chains reveals who they are, regardless of how polished their website o
 
 | Field           | Type   | Required | Description                                              |
 |----------------|--------|----------|----------------------------------------------------------|
-| `apiKey`        | string | ✅*       | ChainAware API key — or omit when using x402 payments |
+| `apiKey`        | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment |
 | `network`       | string | ✅        | One of: `ETH`, `BNB`, `BASE`, `HAQQ`                    |
 | `walletAddress` | string | ✅        | Smart contract address or liquidity pool address to check |
+| `x402Payment`   | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ---
 

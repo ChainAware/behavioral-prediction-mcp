@@ -35,9 +35,10 @@ Schedule a batch fraud detection job for a list of wallet addresses (~95% accura
 
 | Field       | Type            | Required | Description                                                                 |
 |-------------|-----------------|----------|-----------------------------------------------------------------------------|
-| `apiKey`    | string          | ✅*       | ChainAware API key — or omit when using x402 payments                        |
-| `network`   | string          | ✅        | One of: `ETH`, `BNB`, `POLYGON`, `TON`, `BASE`, `TRON`, `HAQQ`             |
-| `addresses` | array[objects]  | ✅        | List of wallet address objects to evaluate                                  |
+| `apiKey`      | string          | ✅*       | ChainAware API key — or pass empty string when using x402Payment              |
+| `network`     | string          | ✅        | One of: `ETH`, `BNB`, `POLYGON`, `TON`, `BASE`, `TRON`, `HAQQ`             |
+| `addresses`   | array[objects]  | ✅        | List of wallet address objects to evaluate                                  |
+| `x402Payment` | string          | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ### Output Schema
 
@@ -89,9 +90,10 @@ Schedule a batch behavioural analysis job — projects intent, experience, risk 
 
 | Field       | Type            | Required | Description                                                                 |
 |-------------|-----------------|----------|-----------------------------------------------------------------------------|
-| `apiKey`    | string          | ✅*       | ChainAware API key — or omit when using x402 payments                        |
-| `network`   | string          | ✅        | One of: `ETH`, `BNB`, `BASE`, `HAQQ`, `SOLANA`                             |
-| `addresses` | array[objects]  | ✅        | List of wallet address objects to evaluate                                  |
+| `apiKey`      | string          | ✅*       | ChainAware API key — or pass empty string when using x402Payment              |
+| `network`     | string          | ✅        | One of: `ETH`, `BNB`, `BASE`, `HAQQ`, `SOLANA`                             |
+| `addresses`   | array[objects]  | ✅        | List of wallet address objects to evaluate                                  |
+| `x402Payment` | string          | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ### Output Schema
 

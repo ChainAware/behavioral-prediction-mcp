@@ -1304,6 +1304,90 @@ Error cases:
     • `500 Internal Server Error` → temporary downstream failure  
 ---
 
+### 17. Reputation Score
+
+**ID:** `reputation`
+
+**Description:**
+Returns the on-chain reputation score for a wallet or contract address. The score reflects real-world behavioral history across DeFi protocols, lending, staking, and transaction patterns — an independent trust signal complementary to fraud probability and credit scores.
+
+➡️ Example Use Cases:
+  – "What is the reputation score for this wallet on ETH?"
+  – "How reputable is 0xABC123...?"
+  – "Get the on-chain reputation for vitalik.eth"
+
+**Inputs:**
+
+| Name            | Type   | Required | Description                                              |
+|----------------|--------|----------|----------------------------------------------------------|
+| `apiKey`        | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment |
+| `network`       | string | ✅        | One of: `ETH`, `BNB`, `BASE`, `POLYGON`, `TRON`         |
+| `walletAddress` | string | ✅        | Wallet or contract address to evaluate (hex or ENS)      |
+| `x402Payment`   | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
+
+**Outputs (JSON):**
+
+```json
+{
+  "address": "string",
+  "chain": "string",
+  "reputation_score": "number",
+  "reputation_tier": "string",
+  "details": {}
+}
+```
+
+Error cases:
+
+    • `403 Unauthorized` → invalid `apiKey` (not applicable when using x402 payments)
+    • `404 Not Found` → no reputation record for this address
+    • `400 Bad Request` → malformed `network` or `walletAddress`
+    • `500 Internal Server Error` → temporary downstream failure
+---
+
+### 18. Behavioral Firewall
+
+**ID:** `behavioral_firewall`
+
+**Description:**
+Runs fraud check, reputation lookup, and credit score lookup in parallel for a wallet address and returns a single combined verdict (`Accept / Investigate / Reject`). Use this when you need a fast go/no-go decision without calling multiple tools individually.
+
+Verdict logic: `Reject` = fraud > 80%, `Investigate` = fraud 50–80%, `Accept` = fraud ≤ 50%.
+
+➡️ Example Use Cases:
+  – "Should I accept this wallet?"
+  – "Quick risk verdict for 0xABC123... on ETH"
+  – "Gate this wallet — accept, investigate, or reject?"
+
+**Inputs:**
+
+| Name            | Type   | Required | Description                                              |
+|----------------|--------|----------|----------------------------------------------------------|
+| `apiKey`        | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment |
+| `network`       | string | ✅        | One of: `ETH`, `BNB`, `TON`, `POLYGON`, `HAQQ`, `BASE`, `TRON` |
+| `walletAddress` | string | ✅        | EVM wallet address to evaluate (hex or ENS)              |
+| `x402Payment`   | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
+
+**Outputs (JSON):**
+
+```json
+{
+  "verdict": "Accept | Investigate | Reject",
+  "walletAddress": "string",
+  "network": "string",
+  "fraud": { "...": "full predictive_fraud response" },
+  "reputation": { "...": "null if network unsupported" },
+  "creditScore": { "risk_rating": "string — null if network unsupported" }
+}
+```
+
+Error cases:
+
+    • `403 Unauthorized` → invalid `apiKey` (not applicable when using x402 payments)
+    • `400 Bad Request` → malformed `network` or `walletAddress`
+    • `500 Internal Server Error` → temporary downstream failure
+---
+
 ## 🧠 Example Client Usage
 
 ### Node.js Example

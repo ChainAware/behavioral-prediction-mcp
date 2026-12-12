@@ -34,6 +34,8 @@ queue a job and require polling.
 |-------------------|--------|----------|--------------------------------------------------------------------------------------|
 | `contract_address` | string | ✅        | Token contract address                                                               |
 | `network`          | string | ✅        | One of: `eth`, `bsc`, `base`, `arbitrum`, `avalanche`, `optimism`, `polygon`         |
+| `apiKey`           | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment                     |
+| `x402Payment`      | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ### Output — Two Possible Shapes
 
@@ -63,6 +65,8 @@ Store `job_id` and begin polling `get_token_audit_result` until `audit_status ==
 |-------------------|--------|----------|--------------------------------------------------------------------------------------|
 | `contract_address` | string | ✅        | Same contract address passed to `run_token_audit`                                    |
 | `network`          | string | ✅        | Same network passed to `run_token_audit`                                             |
+| `apiKey`           | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment                     |
+| `x402Payment`      | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ### Output Schema
 

@@ -12,9 +12,10 @@ Primary use case: DeFi lending protocols that need a fast, single-number creditw
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `apiKey` | string | ✅* | ChainAware API key — or omit when using x402 payments |
+| `apiKey` | string | ✅* | ChainAware API key — or pass empty string when using x402Payment |
 | `network` | string | ✅ | Blockchain network: `ETH` |
 | `walletAddress` | string | ✅ | The wallet address to score |
+| `x402Payment` | string | — | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ---
 

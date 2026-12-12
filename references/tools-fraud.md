@@ -22,9 +22,10 @@ any transaction takes place. Also performs AML (Anti-Money Laundering) checks.
 
 | Field           | Type   | Required | Description                              |
 |----------------|--------|----------|------------------------------------------|
-| `apiKey`        | string | ✅*       | ChainAware API key — or omit when using x402 payments |
+| `apiKey`        | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment |
 | `network`       | string | ✅        | One of: `ETH`, `BNB`, `POLYGON`, `TON`, `BASE`, `TRON`, `HAQQ` |
 | `walletAddress` | string | ✅        | The wallet address to evaluate (hex or ENS) |
+| `x402Payment`   | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ---
 

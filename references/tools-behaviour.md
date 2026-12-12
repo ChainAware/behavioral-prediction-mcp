@@ -22,9 +22,10 @@ about each wallet they interact with, instead of serving generic responses.
 
 | Field           | Type   | Required | Description                              |
 |----------------|--------|----------|------------------------------------------|
-| `apiKey`        | string | ✅*       | ChainAware API key — or omit when using x402 payments |
+| `apiKey`        | string | ✅*       | ChainAware API key — or pass empty string when using x402Payment |
 | `network`       | string | ✅        | One of: `ETH`, `BNB`, `BASE`, `HAQQ`, `SOLANA` |
 | `walletAddress` | string | ✅        | The wallet address to profile            |
+| `x402Payment`   | string | —        | base64-encoded EIP-3009 signed authorization payload; pass on retry after receiving a 402, omitting `apiKey` |
 
 ---
 
