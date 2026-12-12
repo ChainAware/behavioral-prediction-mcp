@@ -77,6 +77,7 @@ Ready-to-use specialist subagents in `.claude/agents/`. Copy into any project af
 - `chainaware-ltv-estimator` — 12-month lifetime value (LTV) as a USD revenue range. Formula: (annual_tx × intent) × (balance × platform_share) × fee_rate × category × risk × retention. Optional inputs: platform_share (default 15%), fee_rate (default 0.1%). Hard rejects fraudulent wallets ($0).
 - `chainaware-agent-trust-screener` — Screens ERC-8004 registered AI agents via on-chain trust scores (0–1000). List → single workflow. Trust tiers: Elite (800–1000) / High / Moderate / Low / Very Low / Fraud or New (0). Hard warnings on wallet_verified=false. Escalates to fraud/behaviour for second opinion.
 - `chainaware-token-audit-analyst` — STATEFUL AGENT. Deep multi-module smart contract audit (run_token_audit → poll get_token_audit_result). Aggregate risk score 0–100. ⛔ CRITICAL banner if can_drain=true. Never returns module data while queued/running. ⚠️ Lowercase networks: eth, bsc, base, arbitrum, avalanche, optimism, polygon.
+- `chainaware-behavioral-firewall` — Single-call risk gate. Calls behavioral_firewall to run fraud + reputation + credit in parallel. Returns Accept / Investigate / Reject verdict. Reject = fraud > 80%, Investigate = 50–80%, Accept = ≤ 50%. Networks: ETH, BNB, TON, POLYGON, HAQQ, BASE, TRON.
 
 ## Key Scoring Formulas
 

@@ -173,6 +173,7 @@ elizaos start --character eliza/characters/chainaware-fraud-detector.json
 | `chainaware-rwa-investor-screener.json` | RWA Investor Screener | RWA suitability — QUALIFIED / CONDITIONAL / REFER_TO_KYC / DISQUALIFIED |
 | `chainaware-agent-trust-screener.json` | Agent Trust Screener | ERC-8004 agent trust score (0–1000) — list → single workflow; hard warnings on wallet_verified=false |
 | `chainaware-token-audit-analyst.json` | Token Audit Analyst | Deep multi-module contract audit (async pipeline) — aggregate risk score 0–100, ⛔ CRITICAL if can_drain=true |
+| `chainaware-behavioral-firewall.json` | Behavioral Firewall | Single-call risk gate — fraud + reputation + credit in parallel, returns Accept / Investigate / Reject verdict |
 
 ---
 

@@ -9,7 +9,7 @@ description: >
   Also invoke when trust scores are needed as inputs to other calculations,
   composable scoring pipelines, or ranking wallets by trustworthiness.
   Requires: wallet address + blockchain network.
-tools: mcp__chainaware-behavioral-prediction__predictive_fraud
+tools: mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__reputation
 model: claude-haiku-4-5-20251001
 ---
 
@@ -25,9 +25,10 @@ That's it. Fast, simple, composable.
 
 ---
 
-## MCP Tool
+## MCP Tools
 
-**Tool:** `predictive_fraud`
+**Primary:** `predictive_fraud` — provides `probabilityFraud` for the trust score formula
+**Supplementary:** `reputation` — direct on-chain reputation score; use as a cross-check or when the user asks for both a trust score and an on-chain reputation signal
 **Endpoint:** `https://prediction.mcp.chainaware.ai/sse`
 **Auth:** `CHAINAWARE_API_KEY` environment variable · x402 payment supported
 

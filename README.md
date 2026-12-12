@@ -1553,7 +1553,7 @@ Add the MCP server to your Cursor configuration file (e.g. `mcp.json`):
 
 ## 🤖 Claude Code Subagents
 
-This repository includes **34 ready-to-use Claude Code subagents** in `.claude/agents/` — specialist agents that handle common Web3 intelligence tasks out of the box.
+This repository includes **35 ready-to-use Claude Code subagents** in `.claude/agents/` — specialist agents that handle common Web3 intelligence tasks out of the box.
 
 | Agent | Purpose |
 |-------|---------|
@@ -1591,6 +1591,7 @@ This repository includes **34 ready-to-use Claude Code subagents** in `.claude/a
 | `chainaware-rwa-investor-screener` | RWA investor suitability screening — assesses fraud risk, experience, and risk profile alignment against the RWA tier; returns QUALIFIED / CONDITIONAL / REFER_TO_KYC / DISQUALIFIED with investment cap |
 | `chainaware-agent-trust-screener` | ERC-8004 AI agent trust screening — lists and ranks registered agents by 0–1000 trust score, returns trust tier and flags, hard-warns on unverified wallets |
 | `chainaware-token-audit-analyst` | Deep multi-module token contract audit — ownership, liquidity, supply/mint, honeypot detection, reentrancy; async pipeline with 0–100 risk score and per-module breakdown |
+| `chainaware-behavioral-firewall` | Single-call risk gate — runs fraud + reputation + credit in parallel, returns Accept / Investigate / Reject verdict |
 
 ### Setup
 

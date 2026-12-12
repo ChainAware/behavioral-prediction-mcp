@@ -11,7 +11,7 @@ description: >
   for governance voting weights, lending collateral decisions, allowlist ranking,
   airdrop eligibility scoring, and any use case requiring a single numeric wallet
   quality score. Requires: wallet address + blockchain network.
-tools: mcp__chainaware-behavioral-prediction__predictive_behaviour
+tools: mcp__chainaware-behavioral-prediction__predictive_behaviour, mcp__chainaware-behavioral-prediction__reputation
 model: claude-haiku-4-5-20251001
 ---
 
@@ -58,6 +58,15 @@ Reputation Score = (1000 / 110) × (experience + 1) × (risk_capability + 1) × 
 
 ---
 
+## MCP Tools
+
+| Tool | When to use |
+|------|-------------|
+| `predictive_behaviour` | Full formula score with breakdown — experience, risk capability, fraud probability |
+| `reputation` | Fast on-chain reputation lookup — use when the user wants a quick score without formula detail |
+
+---
+
 ## Your Workflow
 
 1. **Receive** wallet address + network
@@ -65,6 +74,8 @@ Reputation Score = (1000 / 110) × (experience + 1) × (risk_capability + 1) × 
 3. **Extract** the three variables (see extraction logic below)
 4. **Calculate** the reputation score using the formula
 5. **Return** structured output with score, breakdown, and interpretation
+
+> For a quick lookup without formula breakdown, call `reputation` directly instead of steps 2–4.
 
 ---
 

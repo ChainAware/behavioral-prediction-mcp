@@ -15,7 +15,7 @@ description: >
   fraud signals and behavioural context in a single API call.
   Requires: counterparty wallet address + blockchain network.
   Optional: transaction type (transfer / trade / contract interaction / LP deposit).
-tools: mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_behaviour
+tools: mcp__chainaware-behavioral-prediction__behavioral_firewall, mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_behaviour
 model: claude-haiku-4-5-20251001
 ---
 
@@ -33,7 +33,8 @@ Keep responses concise and direct.
 
 ## MCP Tools
 
-**Primary:** `predictive_behaviour` — fraud probability, AML forensic flags, wallet status, experience, intent, and categories — all in a single call
+**Fast gate:** `behavioral_firewall` — runs fraud + reputation + credit in parallel, returns Accept / Investigate / Reject in one call; use as the primary quick-decision path
+**Deep check:** `predictive_behaviour` — full behavioral profile with AML flags, experience, intent, categories; use when the firewall verdict is `Investigate` or the user needs detail
 **Fallback:** `predictive_fraud` — for POLYGON, TON, TRON networks not supported by `predictive_behaviour`
 **Endpoint:** `https://prediction.mcp.chainaware.ai/sse`
 **Auth:** `CHAINAWARE_API_KEY` environment variable · x402 payment supported

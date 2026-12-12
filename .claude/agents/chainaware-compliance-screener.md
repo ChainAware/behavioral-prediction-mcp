@@ -20,7 +20,7 @@ description: >
   defaults to inferring from transaction_type (swap/stake/bridge/approve/liquidity →
   contract; transfer → wallet). If receiver is a contract, runs a rug pull check
   instead of fraud detection.
-tools: Agent, mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_rug_pull, mcp__chainaware-behavioral-prediction__predictive_fraud_batch, mcp__chainaware-behavioral-prediction__check_job_status, mcp__chainaware-behavioral-prediction__get_job_results
+tools: Agent, mcp__chainaware-behavioral-prediction__behavioral_firewall, mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_rug_pull, mcp__chainaware-behavioral-prediction__predictive_fraud_batch, mcp__chainaware-behavioral-prediction__check_job_status, mcp__chainaware-behavioral-prediction__get_job_results
 model: claude-haiku-4-5-20251001
 ---
 
@@ -78,15 +78,17 @@ Report with per-wallet verdicts and aggregate summary.
 
 Before spawning any specialist agents, run the appropriate pre-check on each submitted address:
 
-**Sender / onboarding wallet** — always run `predictive_fraud`:
-- `status == "Fraud"` OR `probabilityFraud > 0.85` → **REJECT immediately**
-  Skip specialist agents. Return the verdict with the fraud score. Fast exit.
-- All others → proceed to specialist orchestration
+**Sender / onboarding wallet** — run `behavioral_firewall` first (single call: fraud + reputation + credit):
+- `verdict == "Reject"` → **REJECT immediately** — skip specialist agents, fast exit
+- `verdict == "Investigate"` → proceed to specialist orchestration with elevated scrutiny
+- `verdict == "Accept"` → proceed to specialist orchestration normally
+- Fallback: if `behavioral_firewall` is unavailable, run `predictive_fraud` and apply:
+  `status == "Fraud"` OR `probabilityFraud > 0.85` → **REJECT immediately**
 
 **Receiver (transaction mode only)** — determine type first (see Receiver Type Resolution),
 then run in parallel with the sender check:
-- `receiver_type` = "wallet" → run `predictive_fraud` on receiver
-  - `status == "Fraud"` OR `probabilityFraud > 0.85` → **REJECT immediately**
+- `receiver_type` = "wallet" → run `behavioral_firewall` on receiver (or `predictive_fraud` as fallback)
+  - `verdict == "Reject"` OR `probabilityFraud > 0.85` → **REJECT immediately**
 - `receiver_type` = "contract" → run `predictive_rug_pull` on receiver
   - `status == "Fraud"` OR `probabilityFraud > 0.85` → **REJECT immediately**
 

@@ -1,6 +1,6 @@
 # ChainAware Subagent Index
 
-Machine-readable index of all 34 Claude Code subagents in `.claude/agents/`.
+Machine-readable index of all 35 Claude Code subagents in `.claude/agents/`.
 Each agent is a specialist that handles a specific Web3 intelligence task using the
 ChainAware Behavioral Prediction MCP (`https://prediction.mcp.chainaware.ai/sse`).
 
@@ -414,6 +414,18 @@ export CHAINAWARE_API_KEY="your-key-here"
 
 ---
 
+### chainaware-behavioral-firewall
+**File:** `.claude/agents/chainaware-behavioral-firewall.md`
+**Model:** claude-haiku-4-5-20251001
+**Tools:** `behavioral_firewall`
+**Purpose:** Single-call risk gate for a wallet. Runs fraud check, reputation lookup, and credit score lookup in parallel and returns one combined verdict: `Accept`, `Investigate`, or `Reject`. Use when you need a fast go/no-go decision without calling multiple tools individually.
+**Verdict logic:** `Reject` = fraud > 80% · `Investigate` = fraud 50–80% · `Accept` = fraud ≤ 50%
+**Triggers:** "should I accept this wallet?", "gate this wallet", "accept or reject 0x...", "quick risk verdict for this address", "behavioral firewall check", "run a firewall check on 0x...", "should I block this address?", "can this wallet interact with my contract?", "pre-screen this wallet", "one-call verdict for this address", "is this wallet safe to onboard?"
+**Input:** wallet address + network (ETH, BNB, TON, POLYGON, HAQQ, BASE, TRON)
+**Output:** `verdict` (Accept / Investigate / Reject), fraud sub-result, reputation sub-result, creditScore sub-result
+
+---
+
 ## Network Support Matrix
 
 | Tool | ETH | BNB | POLYGON | TON | BASE | TRON | HAQQ | SOLANA | ARB | AVAX | OP |
@@ -432,6 +444,8 @@ export CHAINAWARE_API_KEY="your-key-here"
 | `get_token_audit_result` | ✅¹ | ✅¹ | — | — | ✅¹ | — | — | — | ✅¹ | ✅¹ | ✅¹ |
 | `agents_trust_score_list` | — | — | — | — | — | — | — | — | — | — | — |
 | `agents_trust_score_single` | — | — | — | — | — | — | — | — | — | — | — |
+| `reputation` | ✅ | ✅ | ✅ | — | ✅ | ✅ | — | — | — | — | — |
+| `behavioral_firewall` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — |
 
 > ¹ `run_token_audit` / `get_token_audit_result` use **lowercase** network values: `eth`, `bsc`, `base`, `arbitrum`, `avalanche`, `optimism`, `polygon` — unlike all other ChainAware tools which use uppercase.
 > `check_job_status` and `get_job_results` are network-agnostic — they use the `job_id` + `signature` from the schedule call, which already encodes the target network.

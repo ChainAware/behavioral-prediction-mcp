@@ -86,8 +86,8 @@ Some OpenAI registry tiers accept a public GitHub repository directly:
 | `brand_color` | `#0066FF` |
 | `MCP endpoint` | `https://prediction.mcp.chainaware.ai/sse` |
 | `auth type` | API Key (`X-API-Key` header) |
-| `capabilities` | 14 tools |
-| `subagents` | 34 specialist agents |
+| `capabilities` | 18 tools |
+| `subagents` | 35 specialist agents |
 
 ---
 

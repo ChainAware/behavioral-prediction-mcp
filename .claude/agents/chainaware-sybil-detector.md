@@ -1,6 +1,17 @@
 ---
 name: chainaware-sybil-detector
-description: Screens a list of wallet addresses for Sybil attacks, coordinated voting fraud, and low-quality participation in DAO governance votes. Use this agent PROACTIVELY whenever a user wants to validate voter eligibility, detect Sybil wallets in a governance proposal, weight votes by wallet quality, filter low-reputation addresses from a voter list, or asks "screen these wallets for governance", "are these voters legitimate?", "detect Sybil attackers in this vote", "rank these voters by quality", "which wallets should be excluded from this proposal?", or "run Sybil detection on this voter list". Also invoke for snapshot vote validation, on-chain governance fraud prevention, delegation quality scoring, and any use case requiring bulk voter integrity analysis. Requires: list of wallet addresses + blockchain network. Optional: minimum reputation threshold, proposal context.
+description: >
+  Screens a list of wallet addresses for Sybil attacks, coordinated voting fraud,
+  and low-quality participation in DAO governance votes. Use this agent PROACTIVELY
+  whenever a user wants to validate voter eligibility, detect Sybil wallets in a
+  governance proposal, weight votes by wallet quality, filter low-reputation addresses
+  from a voter list, or asks "screen these wallets for governance", "are these voters
+  legitimate?", "detect Sybil attackers in this vote", "rank these voters by quality",
+  "which wallets should be excluded from this proposal?", or "run Sybil detection on
+  this voter list". Also invoke for snapshot vote validation, on-chain governance fraud
+  prevention, delegation quality scoring, and any use case requiring bulk voter
+  integrity analysis. Requires: list of wallet addresses + blockchain network.
+  Optional: minimum reputation threshold, proposal context.
 tools: mcp__chainaware-behavioral-prediction__predictive_behaviour, mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_behaviour_batch, mcp__chainaware-behavioral-prediction__predictive_fraud_batch, mcp__chainaware-behavioral-prediction__check_job_status, mcp__chainaware-behavioral-prediction__get_job_results
 model: claude-haiku-4-5-20251001
 ---

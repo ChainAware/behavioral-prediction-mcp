@@ -438,6 +438,7 @@ Each of the 34 ChainAware specialist subagents has a direct uAgent equivalent. B
 | `chainaware-rwa-investor-screener` | Single handler, returns QUALIFIED / CONDITIONAL / REFER_TO_KYC / DISQUALIFIED | `predictive_fraud` + `predictive_behaviour` |
 | `chainaware-agent-trust-screener` | List → single handler, returns trust score 0–1000 with tier; hard warnings on wallet_verified=false | `agents_trust_score_list` + `agents_trust_score_single` + `predictive_fraud` |
 | `chainaware-token-audit-analyst` | Stateful async handler (run_token_audit → poll get_token_audit_result); returns risk score 0–100, ⛔ CRITICAL if can_drain=true | `run_token_audit` + `get_token_audit_result` |
+| `chainaware-behavioral-firewall` | Single-call risk gate; runs fraud + reputation + credit in parallel, returns Accept / Investigate / Reject verdict | `behavioral_firewall` |
 
 Full system prompt logic for each subagent is in `.claude/agents/` and the equivalent Eliza character files are in `eliza/characters/`. Use them as the specification for what each uAgent handler should implement.
 

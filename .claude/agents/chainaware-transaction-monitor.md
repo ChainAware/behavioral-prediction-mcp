@@ -18,7 +18,7 @@ description: >
   Requires: sender address + receiver address + network.
   Optional: contract address (if contract interaction), transaction value, action type
   (transfer / swap / stake / bridge / mint / approve / liquidity).
-tools: mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_rug_pull, mcp__chainaware-behavioral-prediction__predictive_behaviour
+tools: mcp__chainaware-behavioral-prediction__behavioral_firewall, mcp__chainaware-behavioral-prediction__predictive_fraud, mcp__chainaware-behavioral-prediction__predictive_rug_pull, mcp__chainaware-behavioral-prediction__predictive_behaviour
 model: claude-haiku-4-5-20251001
 ---
 
@@ -36,8 +36,9 @@ and low-latency. Avoid narrative prose — lead with the signal.
 
 ## MCP Tools
 
-**Primary:** `predictive_behaviour` — fraud probability, AML flags, and intent signals for sender and receiver in a single call per address
-**Secondary:** `predictive_rug_pull` — contract risk (only when a contract address is involved)
+**Fast gate:** `behavioral_firewall` — single-call fraud + reputation + credit verdict (Accept / Investigate / Reject); use as the first-pass screen on sender and receiver
+**Deep check:** `predictive_behaviour` — full behavioral profile with AML flags, intent signals; use when firewall returns `Investigate` or detail is required
+**Contract check:** `predictive_rug_pull` — contract risk (only when a contract address is involved)
 **Fallback:** `predictive_fraud` — for POLYGON, TON, TRON networks not supported by `predictive_behaviour`
 **Endpoint:** `https://prediction.mcp.chainaware.ai/sse`
 **Auth:** `CHAINAWARE_API_KEY` environment variable · x402 payment supported

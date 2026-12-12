@@ -498,6 +498,13 @@ subagents:
     tools: [run_token_audit, get_token_audit_result]
     file: .claude/agents/chainaware-token-audit-analyst.md
 
+  - id: chainaware-behavioral-firewall
+    display_name: "Behavioral Firewall"
+    description: "Single-call risk gate: runs fraud check, reputation lookup, and credit score lookup in parallel, returning one combined verdict (Accept / Investigate / Reject). Faster than calling multiple tools individually. Verdict logic: Reject = fraud > 80%, Investigate = fraud 50–80%, Accept = fraud ≤ 50%."
+    model: claude-haiku-4-5-20251001
+    tools: [behavioral_firewall]
+    file: .claude/agents/chainaware-behavioral-firewall.md
+
 dependencies:
   tools:
     - type: "mcp"
